@@ -48,7 +48,7 @@
     applicationCategory: "EducationalApplication",
     operatingSystem: "Any (web browser)",
     browserRequirements: "Requires a microphone and a modern web browser",
-    inLanguage: ["en", "es", "fr"],
+    inLanguage: ["en", "es", "fr", "pt"],
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     audience: { "@type": "EducationalAudience", educationalRole: "teacher" },

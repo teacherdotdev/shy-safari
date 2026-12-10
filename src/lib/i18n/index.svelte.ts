@@ -9,7 +9,7 @@
 import { browser } from "$app/environment";
 import type { SceneId } from "$lib/scenes/types";
 
-export type LanguageCode = "en" | "es" | "fr";
+export type LanguageCode = "en" | "es" | "fr" | "pt";
 
 const en = {
   name: "English",
@@ -363,7 +363,7 @@ const en = {
       "A computer with a microphone and an up-to-date web browser such as Chrome, Edge, Firefox or Safari. Laptops, Chromebooks and interactive whiteboards all work. It is designed for a projector or large screen, but it runs on a tablet or phone too.",
     "guide.faq.languages.q": "Which languages does it support?",
     "guide.faq.languages.a":
-      "English, Spanish and French. It follows the browser's language, and you can change it from the menu at the top of the screen.",
+      "English, Spanish, French and Portuguese (Brazil). It follows the browser's language, and you can change it from the menu at the top of the screen.",
     "guide.faq.meter.q": "How is it different from a noise meter?",
     "guide.faq.meter.a":
       "A noise meter shows the class how loud they are, which can turn getting louder into a game. Shy Safari shows only a peaceful scene that slowly fills with animals, so the reward for quiet work is what the class sees, and there is no score to beat.",
@@ -1089,7 +1089,7 @@ const es = {
       "Un ordenador con micrófono y un navegador actualizado, como Chrome, Edge, Firefox o Safari. Funciona en portátiles, Chromebooks y pizarras digitales. Está pensado para un proyector o una pantalla grande, pero también funciona en una tableta o un móvil.",
     "guide.faq.languages.q": "¿En qué idiomas está?",
     "guide.faq.languages.a":
-      "En inglés, español y francés. Sigue el idioma del navegador, y puedes cambiarlo desde el menú de la parte superior de la pantalla.",
+      "En inglés, español, francés y portugués (Brasil). Sigue el idioma del navegador, y puedes cambiarlo desde el menú de la parte superior de la pantalla.",
     "guide.faq.meter.q": "¿En qué se diferencia de un medidor de ruido?",
     "guide.faq.meter.a":
       "Un medidor de ruido le muestra a la clase lo fuerte que está hablando, y eso puede convertir el hacer ruido en un juego. Shy Safari solo muestra una escena tranquila que se va llenando de animales, así que lo que la clase ve es la recompensa por trabajar en silencio, y no hay ninguna puntuación que batir.",
@@ -1786,7 +1786,7 @@ const fr = {
       "D'un ordinateur avec un micro et d'un navigateur à jour comme Chrome, Edge, Firefox ou Safari. Il fonctionne sur les ordinateurs portables, les Chromebooks et les tableaux interactifs. Il est pensé pour un vidéoprojecteur ou un grand écran, mais fonctionne aussi sur tablette ou téléphone.",
     "guide.faq.languages.q": "Quelles langues sont disponibles ?",
     "guide.faq.languages.a":
-      "L'anglais, l'espagnol et le français. Il suit la langue du navigateur, et vous pouvez la changer depuis le menu en haut de l'écran.",
+      "L'anglais, l'espagnol, le français et le portugais (Brésil). Il suit la langue du navigateur, et vous pouvez la changer depuis le menu en haut de l'écran.",
     "guide.faq.meter.q": "En quoi est-ce différent d'un sonomètre ?",
     "guide.faq.meter.a":
       "Un sonomètre montre à la classe à quel point elle est bruyante, ce qui peut transformer le bruit en jeu. Shy Safari ne montre qu'une scène paisible qui se remplit peu à peu d'animaux : ce que la classe voit, c'est la récompense du travail silencieux, et il n'y a aucun score à battre.",
@@ -2132,10 +2132,638 @@ const fr = {
   },
 } satisfies Language;
 
+const pt = {
+  name: "Português (Brasil)",
+  locale: "pt-BR",
+  ui: {
+    "language.change": "Mudar idioma",
+    "app.pageTitle": "Shy Safari — monitor gratuito de ruído para a sala de aula",
+    "app.description":
+      "Um monitor gratuito de ruído para o projetor da sala de aula. Animais tímidos da savana e do recife de coral aparecem enquanto a turma mantém o silêncio. Sem cadastro, sem gravações.",
+    "brand.title": "Criado por teacher.dev",
+    "common.builtBy": "Criado por teacher.dev",
+    "common.about": "sobre",
+    "common.privacy": "privacidade",
+    "common.howItWorks": "como funciona",
+    "preview.alt":
+      "Uma savana tranquila com um elefante, zebras, um leão, uma girafa e um suricato, ao lado das palavras Shy Safari, um monitor gratuito de ruído para a sala de aula",
+    "common.back": "← Voltar ao Shy Safari",
+    "common.close": "Fechar",
+    "common.cancel": "Cancelar",
+    "common.done": "Concluído",
+    "fullScreen.enter": "Tela cheia",
+    "fullScreen.exit": "Sair da tela cheia",
+    "float.open": "Flutuar sobre outras abas",
+    "float.openHint":
+      "Mostrar o cenário em uma janela pequena sobre seus slides ou outras abas",
+    "float.failed": "Não foi possível abrir a janela flutuante.",
+    "floating.title": "O Shy Safari está flutuando",
+    "floating.instructions":
+      "O cenário está em uma janela própria sobre suas outras abas e continua ouvindo a sala. Mantenha esta aba aberta: o botão da janela para voltar à aba traz ele de volta para cá.",
+    "floating.return": "Trazer o Shy Safari de volta",
+    "start.shy": "Shh… estes animais são tímidos!",
+    "start.explain":
+      "Se ficar barulhento demais, eles continuam escondidos. Quando a sala voltar a ficar calma, eles começarão a aparecer.",
+    "start.button": "Iniciar",
+    "start.micNote":
+      "O navegador vai pedir permissão para usar o microfone. O som é medido neste computador e nunca é gravado nem enviado para lugar nenhum.",
+    "scene.label": "Cenário",
+    "scene.change": "Trocar cenário",
+    "scene.new": "Novo",
+    "scene.newScenes": "Novos cenários",
+    "scene.savanna.name": "Savana",
+    "scene.savanna.hint": "Zebras, girafas e leões",
+    "scene.reef.name": "Recife de coral",
+    "scene.reef.hint": "Peixes, tartarugas e tubarões",
+    "scene.space.name": "Espaço profundo",
+    "scene.space.hint": "Satélites, cometas e galáxias",
+    "scene.prehistoric.name": "Pré-história",
+    "scene.prehistoric.hint": "T. rex, Triceratops e raptores",
+    "scene.forest.name": "Floresta",
+    "scene.forest.hint": "Esquilos, raposas e cervos",
+    "scene.jungle.name": "Selva",
+    "scene.jungle.hint": "Preguiças, tucanos e onças-pintadas",
+    "scene.arctic.name": "Ártico",
+    "scene.arctic.hint": "Ursos-polares, focas e narvais",
+    "scene.mythical.name": "Criaturas míticas",
+    "scene.mythical.hint": "Unicórnios, dragões e sereias",
+    "scene.halloween.name": "Halloween",
+    "scene.halloween.hint": "Morcegos, fantasmas e abóboras",
+    "hollow.limited": "Por tempo limitado",
+    "hollow.daily": "Um animal novo a cada dia de aula",
+    "hollow.closesIn": "Vai embora em {days} dias",
+    "hollow.lastDay": "Último dia!",
+    "hollow.newToday": "Tem alguém novo entre as abóboras hoje…",
+    "hollow.signClosesIn": "O campo de abóboras fecha em {days} dias",
+    "hollow.signLastDay": "Último dia no campo de abóboras",
+    "collection.unlocksInDays": "Desbloqueia em {days}\u00a0dias",
+    "collection.unlocksIn": "Desbloqueia em {time}",
+    "collection.comingSoon": "Em breve",
+    "collection.newToday": "Novo hoje",
+    "collection.toCome": "faltam {count}",
+    "controls.reset": "Reiniciar",
+    "controls.confirmReset": "Confirmar reinício",
+    "controls.resetQuestion": "Limpar este cenário e começar de novo?",
+    "controls.resetYes": "Sim, reiniciar",
+    "controls.keepGoing": "Continuar",
+    "controls.settings": "Configurações",
+    "controls.animals": "Animais",
+    "controls.timer": "Temporizador",
+    "timer.label": "Temporizador",
+    "timer.minutes": "Minutos",
+    "timer.seconds": "Segundos",
+    "timer.start": "Iniciar",
+    "timer.pause": "Pausar",
+    "timer.resume": "Retomar",
+    "timer.reset": "Reiniciar",
+    "timer.done": "Acabou o tempo!",
+    "timer.close": "Fechar o temporizador",
+    "timer.move": "Mover o temporizador: arraste pela borda ou use as setas",
+    "timer.resize":
+      "Redimensionar o temporizador: arraste um canto ou use as setas",
+    "timer.style": "Como o tempo é exibido",
+    "timer.style.digits": "Números",
+    "timer.style.circle": "Círculo",
+    "timer.style.hourglass": "Ampulheta",
+    "controls.addText": "Adicionar texto",
+    "controls.addTextHint": "Colocar palavras ou um desenho no cenário",
+    "notes.label": "Texto no cenário",
+    "notes.text": "Palavras",
+    "notes.placeholder": "Digite aqui…",
+    "notes.drawing": "Desenho",
+    "notes.tools": "Ferramentas de texto",
+    "notes.mode": "Digitar ou desenhar",
+    "notes.type": "Digitar",
+    "notes.draw": "Desenhar",
+    "notes.ink": "Cor",
+    "notes.ink.dark": "Escuro",
+    "notes.ink.red": "Vermelho",
+    "notes.ink.blue": "Azul",
+    "notes.ink.green": "Verde",
+    "notes.undo": "Desfazer",
+    "notes.clear": "Limpar desenho",
+    "notes.delete": "Excluir",
+    "controls.pause": "Pausar",
+    "controls.pauseHint":
+      "Parar de ouvir por um instante, para poder falar com a turma",
+    "controls.resume": "Retomar",
+    "paused.status": "Monitor de ruído em pausa",
+    "classes.change": "Trocar de turma",
+    "classes.unnamed": "Minha turma",
+    "classes.edit": "Editar turmas",
+    "classes.hint":
+      "Cada turma guarda seus próprios animais e sua própria coleção.",
+    "classes.storage":
+      "Suas turmas ficam salvas neste navegador, somente neste computador. Elas não aparecerão em outro computador nem em outro navegador, e limpar os dados do navegador apaga esses registros.",
+    "classes.current": "Na tela",
+    "classes.rename": "Renomear",
+    "classes.renameLabel": "Novo nome para {name}",
+    "classes.save": "Salvar",
+    "classes.delete": "Excluir",
+    "classes.deleteLabel": "Excluir {name}",
+    "classes.addLabel": "Nome da nova turma",
+    "classes.addPlaceholder": "ex.: 3.º Ano B",
+    "classes.add": "Adicionar turma",
+    "classes.deleteTitle": "Tem certeza?",
+    "classes.deleteBody":
+      "Excluir {name}? Os animais que esta turma tem em cada cenário e tudo da coleção dela serão perdidos para sempre.",
+    "classes.deleteOnly":
+      "Esta é sua única turma, então uma nova turma vazia entrará no lugar.",
+    "classes.deleteYes": "Sim, excluir",
+    "settings.title": "Configurações",
+    "settings.microphone": "Microfone",
+    "settings.meter": "Medidor de ruído",
+    "settings.showMeter": "Mostrar na tela",
+    "settings.showMeterHint":
+      "Manter o medidor de ruído visível sobre o cenário enquanto a turma trabalha",
+    "start.explainFlee":
+      "Se ficar barulhento demais, eles vão fugir! Mantenha a sala tranquila para que eles saiam e fiquem.",
+    "settings.tooLoud": "Quando houver barulho demais",
+    "loud.flee.label": "Os animais fogem",
+    "loud.flee.hint":
+      "Todos ficam parados e alguns fogem a cada 5 segundos até a calma voltar",
+    "loud.pause.label": "Pausar o cenário",
+    "loud.pause.hint": "Os animais ficam imóveis e nenhum novo aparece",
+    "settings.arrival": "Frequência de chegada dos animais",
+    "settings.aboutEvery": "Cerca de um animal a cada",
+    "settings.minutes": "minutos",
+    "settings.showCounter": "Contar os animais conforme chegam",
+    "counter.label": "Animais que chegaram: {count}",
+    "counter.presentLabel": "Animais aqui agora: {count}",
+    "counter.arrived.label": "Total que chegou",
+    "counter.arrived.hint": "Continua contando mesmo se alguns fugirem",
+    "counter.present.label": "Aqui agora",
+    "counter.present.hint": "Diminui quando os animais fogem",
+    "settings.tryIt": "Testar agora",
+    "settings.summon": "Trazer todos os animais",
+    "settings.advanced": "Avançado",
+    "settings.previewHalloween": "Ver os personagens de Halloween",
+    "preview.title": "Personagens de Halloween",
+    "preview.opening": "Desde o início",
+    "preview.unlocks": "Desbloqueia em {date}",
+    "settings.savedNote":
+      "As configurações ficam salvas apenas neste computador. O áudio do microfone nunca sai do dispositivo.",
+    "goal.silent.label": "Silêncio",
+    "goal.silent.hint": "Sem conversa",
+    "goal.independent.label": "Individual",
+    "goal.independent.hint": "Apenas sussurros",
+    "goal.partner.label": "Em duplas",
+    "goal.partner.hint": "Voz de conversa baixa",
+    "rate.relaxed": "Tranquilo",
+    "rate.normal": "Normal",
+    "rate.lively": "Animado",
+    "rate.hint": "cerca de um animal a cada {minutes} minutos",
+    "mic.default": "Microfone padrão",
+    "mic.numbered": "Microfone {number}",
+    "mic.connecting": "Conectando…",
+    "mic.connect": "Conectar microfone",
+    "meter.current": "Volume atual",
+    "meter.paused": "Pausado — barulho demais",
+    "meter.arriving": "Animais chegando",
+    "meter.goal":
+      "Os animais chegam enquanto a sala fica à esquerda da linha ({goal}%)",
+    "calibration.title": "Calibração",
+    "calibration.needMic": "Conecte um microfone primeiro",
+    "calibration.calibrated": "✓ Calibrado",
+    "calibration.fit": "Ajuste o medidor ao seu microfone",
+    "calibration.calibrate": "Calibrar",
+    "calibration.recalibrate": "Recalibrar",
+    "calibration.dialogTitle": "Calibrar esta sala",
+    "calibration.progress": "Progresso",
+    "calibration.stepQuiet": "Sala em silêncio",
+    "calibration.stepTalking": "Conversa normal",
+    "calibration.stepDone": "Pronto",
+    "calibration.introLead": "Passo 1:",
+    "calibration.intro":
+      "peça para a turma fazer silêncio total. Quando estiverem prontos, vamos ouvir por {seconds} segundos.",
+    "calibration.quietButton": "A sala está em silêncio!",
+    "calibration.listening": "Ouvindo:",
+    "calibration.quietLeft": "mantenham o silêncio por mais {seconds} segundos…",
+    "calibration.readyLead": "Passo 2:",
+    "calibration.ready":
+      "peça para a turma conversar no volume normal de trabalho.",
+    "calibration.talkingButton": "A turma está falando!",
+    "calibration.talkingLeft":
+      "continuem conversando normalmente por mais {seconds} segundos…",
+    "calibration.doneLead": "Calibrado.",
+    "calibration.done":
+      "O medidor agora usa a escala desta sala: confira se a linha da meta está onde você deseja.",
+    "calibration.retryLead": "Vamos tentar de novo.",
+    "calibration.retry":
+      "As duas amostras ficaram parecidas demais para diferenciá-las — talvez a sala não estivesse em silêncio ou o microfone não esteja captando a turma.",
+    "calibration.startAgain": "Começar de novo",
+    "calibration.hears": "O que o microfone ouve",
+    "collection.title": "Animais",
+    "collection.spotted": "{class}: {seen} de {total} vistos",
+    "collection.notSeen": "Ainda não visto",
+    "collection.seen": "Visto {count}×",
+    "tier.common": "Comuns",
+    "tier.uncommon": "Incomuns",
+    "tier.rare": "Raros",
+    "chance.common.label": "Chance de animais comuns",
+    "chance.uncommon.label": "Chance de animais incomuns",
+    "chance.rare.label": "Chance de animais raros",
+    "chance.common": "{percent}% das chegadas são comuns",
+    "chance.uncommon": "{percent}% das chegadas são incomuns",
+    "chance.rare": "{percent}% das chegadas são raras",
+    "blocked.title": "Os animais precisam ouvir a sala",
+    "blocked.denied":
+      "Este navegador bloqueou o acesso ao microfone. Clique no cadeado ou no ícone de câmera na barra de endereços, permita o microfone e tente novamente.",
+    "blocked.missing":
+      "Esse microfone não está mais disponível. Escolha outro abaixo e tente novamente.",
+    "blocked.unsupported":
+      "Este navegador não consegue usar um microfone. Chrome, Edge e Safari funcionam.",
+    "blocked.tryAgain": "Tentar novamente",
+    "about.pageTitle": "Sobre — Shy Safari",
+    "about.meta":
+      "Shy Safari (Safári Tímido) é uma ferramenta gratuita para controle de ruído em sala de aula, criada no EdTech-a-thon e mantida por teacher.dev. Sem anúncios e sem contas.",
+    "about.title": "Sobre",
+    "about.lede":
+      "Coloque no projetor. Quanto mais silenciosa a sala, mais animais aparecem.",
+    "about.originTitle": "De onde surgiu",
+    "about.origin.beforeEvent":
+      "O Shy Safari começou como um projeto de três dias no ",
+    "about.origin.afterEvent":
+      ", um evento onde pessoas se reúnem para criar ferramentas gratuitas para salas de aula. Hoje ele é mantido por ",
+    "about.origin.afterTeacher":
+      ", onde você também encontra nossas outras ferramentas.",
+    "about.photoAlt": "Participantes do EdTech-a-thon 2026",
+    "about.purposeTitle": "O que faz",
+    "about.purpose":
+      "Projete a savana, o recife de coral, o espaço profundo, a era dos dinossauros, a floresta, a selva ou o Ártico no quadro e clique em Iniciar. Enquanto a turma se mantiver abaixo da meta de volume, os animais aparecem um a um. Se ficar barulhento demais, eles fogem. Você pode mudar isso em Configurações para que o cenário apenas pause até o silêncio voltar. A maioria dos animais é comum, alguns são raros, e a turma pode rever todos os que já encontrou.",
+    "about.promiseTitle": "Sem pegadinhas",
+    "about.promise":
+      "É gratuito. Não há versão paga nem anúncios, e não coletamos dados pessoais seus nem dos seus estudantes.",
+    "about.feedbackTitle": "Fale conosco",
+    "about.feedback":
+      "Se algo não estiver funcionando, ou se você tiver uma ideia para o Shy Safari ou para outra ferramenta de sala de aula, envie um e-mail.",
+    "about.email": "Enviar e-mail para support@teacher.dev",
+    "privacy.pageTitle": "Privacidade — Shy Safari",
+    "privacy.meta": "O que o Shy Safari coleta, o que não coleta e por quê.",
+    "privacy.title": "Privacidade",
+    "privacy.lede": "O que coletamos, o que não coletamos e por quê.",
+    "privacy.microphone":
+      "O Shy Safari ouve pelo microfone apenas para medir o nível de ruído na sala de aula. O som é transformado em um único número de volume neste computador, instante a instante; nunca é gravado, nunca é salvo e nunca é enviado para lugar algum.",
+    "privacy.local":
+      "Não existem contas e não coletamos informações pessoais de professores ou estudantes. Suas configurações, calibração e os animais vistos por cada turma ficam salvos no armazenamento local deste navegador, apenas neste computador; limpar os dados do navegador remove essas informações.",
+    "privacy.analytics.beforeLink":
+      "Usamos o Cloudflare Web Analytics para contar visitas de forma anônima, ajudando a entender como o Shy Safari é usado nas salas de aula. O Cloudflare Web Analytics não usa cookies, não cria impressão digital dos visitantes e não os rastreia em outros sites — veja a ",
+    "privacy.analytics.link": "política de privacidade",
+    "privacy.analytics.afterLink":
+      " da Cloudflare para mais detalhes. Não compartilhamos, vendemos nem transferimos dados de visitantes a terceiros.",
+    "privacy.contact": "Tem dúvidas ou preocupações? Escreva para ",
+    "guide.title": "Como funciona o Shy Safari",
+    "guide.lede":
+      "Um monitor gratuito de ruído para a sala de aula que recompensa o silêncio em vez de punir o barulho.",
+    "guide.whatTitle": "O que é",
+    "guide.what":
+      "O Shy Safari (Safári Tímido) é um monitor de ruído para sala de aula que roda direto no navegador. Coloque no projetor ou na lousa digital para exibir uma savana tranquila, um recife de coral, um céu do espaço profundo, uma planície do Cretáceo, uma clareira na floresta, uma selva tropical ou o gelo ártico. Ele ouve o volume da sala pelo microfone e, enquanto a turma fica abaixo da meta, animais tímidos vão aparecendo um de cada vez. É o oposto de um decibelímetro barulhento: não há pontuação, ponteiro nem luz vermelha piscando, então fazer barulho nunca fica mais divertido do que trabalhar em silêncio.",
+    "guide.useTitle": "Como usar em sala de aula",
+    "guide.use.open":
+      "Abra o aplicativo no computador ou tablet ligado ao projetor, escolha a savana, o recife de coral, o espaço profundo, a pré-história, a floresta, a selva ou o Ártico e clique em Iniciar. O navegador vai pedir permissão para o microfone.",
+    "guide.use.goal":
+      "Escolha a meta de volume para a atividade: Silêncio, Individual (apenas sussurros) ou Em duplas (conversa baixa), ou arraste a linha do medidor para qualquer ponto intermediário.",
+    "guide.use.rate":
+      "Deixe a turma trabalhar. O primeiro animal aparece após 10 a 20 segundos de silêncio e, depois, cerca de um a cada cinco minutos de trabalho tranquilo. Escolha Tranquilo, Normal ou Animado em Configurações, ou digite o intervalo em minutos.",
+    "guide.loudTitle": "Como ele decide que está barulhento demais",
+    "guide.loud":
+      "Barulhos rápidos, como uma batida na porta ou um livro caindo, não contam. A turma precisa ultrapassar a meta por um tempo: cerca de seis segundos se passar um pouco, ou cerca de um segundo se estiver bem mais alto. Quando a calma volta, o cenário clareia em três segundos.",
+    "guide.calibrate":
+      "A calibração é opcional. Cinco segundos de silêncio e cinco segundos de conversa normal ensinam ao app como são a acústica da sua sala e o seu microfone.",
+    "guide.tooLoudTitle": "O que acontece quando há barulho demais",
+    "guide.tooLoud":
+      "O cenário fica encoberto — poeira na savana, água turva no recife, interferência no espaço profundo, neblina do rio na pré-história, nevoeiro entre as árvores na floresta, temporal na selva ou nevasca no Ártico — e nenhum animal novo aparece. O que acontece em seguida fica à sua escolha:",
+    "guide.tooLoud.flee":
+      "Os animais fogem (padrão). O cenário congela e, enquanto o barulho continuar alto, um animal — e depois alguns outros a cada cinco segundos — sai correndo da tela. No espaço profundo, em vez disso, eles somem na estática.",
+    "guide.tooLoud.pause":
+      "Pausar o cenário. Os animais ficam parados, nada se perde e o progresso até o próximo animal espera a turma se acalmar.",
+    "guide.animalsTitle": "Os animais",
+    "guide.animals":
+      "A savana tem 17 animais, de suricatos e zebras a girafas, hipopótamos e rinocerontes, com leões, leopardos e elefantes entre os mais raros. O recife de coral tem 18, de peixes-palhaço e cavalos-marinhos a tartarugas-marinhas e polvos, com tubarões-martelo, jamantas e tubarões-baleia entre os mais raros. O espaço profundo traz 17 observações pensadas para turmas maiores, de satélites, asteroides e astronautas até a estação espacial, cometas e planetas como Saturno, com galáxia espiral, buraco negro, pulsar e nebulosa do anel entre os mais raros. A pré-história tem 17 animais do fim da era dos dinossauros, ilustrados segundo a ciência atual, com pequenos mamíferos, lagartos, raptores emplumados, Triceratops, Ankylosaurus, Tyrannosaurus, Quetzalcoatlus e o gigantesco Alamosaurus. A floresta reúne 17 animais, de esquilos, pintarroxos e ouriços a guaxinins, raposas e cervos, com lobo-cinzento, urso-negro e alce entre os mais raros. A selva tem 17 animais tropicais, de rãs-venenosas, tucanos e macacos-prego a preguiças, araras e orangotangos, com onças-pintadas, gorilas e tigres entre os mais raros. O Ártico traz 17 animais, de lêmingues, papagaios-do-mar e raposas-do-ártico a caribus, morsas e belugas, com ursos-polares, narvais e baleias-da-groenlândia entre os mais raros. Os comuns aparecem com frequência e os raros são um grande evento que muitas aulas não chegam a ver. Cada cenário guarda os próprios animais, e a coleção registra todos os que a turma já avistou.",
+    "guide.forTitle": "Para quem é",
+    "guide.for":
+      "Para professores de qualquer etapa que desejam um sinal visual tranquilo sobre o nível de voz durante trabalho individual, leitura, provas, estações ou atividades em grupo. A turma inteira compartilha uma única tela e os estudantes não precisam de nada.",
+    "guide.faqTitle": "Perguntas frequentes",
+    "guide.faq.free.q": "O Shy Safari é gratuito?",
+    "guide.faq.free.a":
+      "Sim. Não há cobrança, anúncios nem versão paga. Nasceu no EdTech-a-thon, uma comunidade que cria ferramentas gratuitas para salas de aula, e é mantido por teacher.dev.",
+    "guide.faq.record.q": "Ele grava o que acontece na sala?",
+    "guide.faq.record.a":
+      "Não. O microfone serve apenas para medir o volume da sala como um único número, instante a instante, no seu computador. Nada é gravado, salvo ou enviado para lugar algum.",
+    "guide.faq.accounts.q": "Eu ou meus alunos precisamos de conta?",
+    "guide.faq.accounts.a":
+      "Não. Sem cadastro, sem login e sem nada para instalar. As configurações ficam salvas no navegador daquele dispositivo.",
+    "guide.faq.devices.q": "Do que preciso para usar?",
+    "guide.faq.devices.a":
+      "Um computador ou tablet com microfone e um navegador atualizado, como Chrome, Edge, Firefox ou Safari. Funciona em notebooks, Chromebooks, tablets e lousas digitais.",
+    "guide.faq.languages.q": "Quais idiomas estão disponíveis?",
+    "guide.faq.languages.a":
+      "Inglês, espanhol, francês e português (Brasil). Ele acompanha o idioma do navegador e pode ser alterado pelo menu no topo da tela.",
+    "guide.faq.meter.q": "Qual a diferença para um decibelímetro comum?",
+    "guide.faq.meter.a":
+      "Um decibelímetro mostra para a turma o quão alto ela está falando, o que às vezes transforma fazer barulho em brincadeira. O Shy Safari mostra apenas uma cena tranquila que vai se enchendo de animais — então o que a turma vê é a recompensa por trabalhar em silêncio, sem pontuação para bater.",
+  },
+  scenes: {
+    space: {
+      "start.shy": "Uma sala calma mantém o sinal limpo.",
+      "start.explain":
+        "O barulho aparece como interferência. Enquanto a sala está tranquila, o telescópio capta novas observações; se ficar alto demais, ele espera o sinal limpar.",
+      "start.explainFlee":
+        "O barulho aparece como interferência. Quando a sala fica barulhenta demais, as observações se desfazem em estática e se perdem; enquanto permanece calma, novas surgem.",
+      "controls.animals": "Observações",
+      "loud.flee.label": "As observações somem",
+      "loud.flee.hint":
+        "Tudo congela e algumas se desfazem na estática a cada 5 segundos até a calma voltar",
+      "loud.pause.hint": "Tudo fica parado e nenhum novo sinal chega",
+      "settings.arrival": "Frequência de novas observações",
+      "settings.aboutEvery": "Cerca de uma observação a cada",
+      "settings.summon": "Trazer todas as observações",
+      "rate.hint": "cerca de uma observação a cada {minutes} minutos",
+      "settings.showCounter": "Contar observações conforme chegam",
+      "counter.label": "Observações até agora: {count}",
+      "counter.presentLabel": "Observações visíveis: {count}",
+      "counter.arrived.label": "Todas as observações",
+      "counter.arrived.hint": "Continua contando mesmo se algumas sumirem",
+      "counter.present.label": "Visíveis agora",
+      "counter.present.hint": "Diminui quando as observações somem",
+      "meter.paused": "Pausado — interferência demais",
+      "meter.arriving": "Sinais chegando",
+      "meter.goal":
+        "Novas observações chegam enquanto a sala fica à esquerda da linha ({goal}%)",
+      "collection.title": "Observações",
+      "collection.spotted": "{class}: {seen} de {total} observadas",
+      "collection.notSeen": "Ainda não observada",
+      "collection.seen": "Observada {count}×",
+      "chance.common.label": "Chance de observações comuns",
+      "chance.uncommon.label": "Chance de observações incomuns",
+      "chance.rare.label": "Chance de observações raras",
+      "blocked.title": "O telescópio precisa ouvir a sala",
+      "notes.ink.dark": "Branco",
+    },
+  },
+  creatures: {
+    meerkat: "Suricato",
+    warthog: "Javali-africano",
+    zebra: "Zebra",
+    gazelle: "Gazela-de-thomson",
+    ostrich: "Avestruz",
+    "guinea-fowl": "Galinha-d’angola",
+    tortoise: "Jabuti",
+    hornbill: "Calau",
+    giraffe: "Girafa",
+    hippo: "Hipopótamo",
+    rhino: "Rinoceronte",
+    cheetah: "Guepardo",
+    flamingo: "Flamingo",
+    vulture: "Abutre",
+    lion: "Leão",
+    leopard: "Leopardo",
+    elephant: "Elefante",
+    clownfish: "Peixe-palhaço",
+    "blue-tang": "Cirurgião-patela",
+    angelfish: "Peixe-anjo",
+    seahorse: "Cavalo-marinho",
+    starfish: "Estrela-do-mar",
+    crab: "Caranguejo",
+    shrimp: "Camarão",
+    parrotfish: "Peixe-papagaio",
+    pufferfish: "Baiacu",
+    octopus: "Polvo",
+    "sea-turtle": "Tartaruga-marinha",
+    "moray-eel": "Moreia",
+    stingray: "Raia",
+    "jellyfish-bloom": "Cardume de águas-vivas",
+    cuttlefish: "Siba",
+    "hammerhead-shark": "Tubarão-martelo",
+    "manta-ray": "Jamanta",
+    "whale-shark": "Tubarão-baleia",
+    satellite: "Satélite",
+    asteroid: "Asteroide",
+    meteor: "Meteoro",
+    "space-probe": "Sonda espacial",
+    "space-capsule": "Cápsula espacial",
+    astronaut: "Astronauta",
+    "space-shuttle": "Ônibus espacial",
+    iss: "Estação espacial",
+    comet: "Cometa",
+    "ringed-planet": "Planeta com anéis",
+    moon: "Lua",
+    "space-telescope": "Telescópio espacial",
+    "gas-giant": "Gigante gasoso",
+    "spiral-galaxy": "Galáxia espiral",
+    "black-hole": "Buraco negro",
+    pulsar: "Pulsar",
+    "ring-nebula": "Nebulosa do Anel",
+    didelphodon: "Didelphodon",
+    palaeosaniwa: "Palaeosaniwa",
+    basilemys: "Basilemys",
+    avisaurus: "Avisaurus",
+    pectinodon: "Pectinodon",
+    acheroraptor: "Achero\u00ADraptor",
+    thescelosaurus: "Thescelo\u00ADsaurus",
+    struthiomimus: "Struthio\u00ADmimus",
+    anzu: "Anzu",
+    pachycephalosaurus: "Pachy\u00ADcephalo\u00ADsaurus",
+    dakotaraptor: "Dakota\u00ADraptor",
+    ankylosaurus: "Ankylo\u00ADsaurus",
+    triceratops: "Triceratops",
+    edmontosaurus: "Edmonto\u00ADsaurus",
+    tyrannosaurus: "Tyranno\u00ADsaurus",
+    quetzalcoatlus: "Quetzal\u00ADcoatlus",
+    alamosaurus: "Alamosaurus",
+    chipmunk: "Tâmia",
+    "gray-squirrel": "Esquilo-cinzento",
+    robin: "Pintarroxo",
+    hedgehog: "Ouriço",
+    cottontail: "Coelho-de-cauda-branca",
+    woodpecker: "Pica-pau",
+    skunk: "Gambá-listrado",
+    raccoon: "Guaxinim",
+    "great-horned-owl": "Coruja-orelhuda",
+    porcupine: "Porco-espinho",
+    badger: "Texugo",
+    beaver: "Castor",
+    "red-fox": "Raposa-vermelha",
+    "white-tailed-deer": "Cervo-de-cauda-branca",
+    "gray-wolf": "Lobo-cinzento",
+    "black-bear": "Urso-negro",
+    moose: "Alce",
+    "poison-dart-frog": "Rã-venenosa",
+    "tree-frog": "Perereca-de-olhos-vermelhos",
+    butterfly: "Borboleta-azul",
+    hummingbird: "Beija-flor",
+    toucan: "Tucano",
+    capuchin: "Macaco-prego",
+    iguana: "Iguana-verde",
+    capybara: "Capivara",
+    chameleon: "Camaleão",
+    sloth: "Bicho-preguiça",
+    macaw: "Arara-vermelha",
+    orangutan: "Orangotango",
+    okapi: "Ocapi",
+    tapir: "Anta-malaia",
+    jaguar: "Onça-pintada",
+    gorilla: "Gorila",
+    tiger: "Tigre",
+    lemming: "Lêmingue",
+    "arctic-hare": "Lebre-ártica",
+    ptarmigan: "Lagópode-branco",
+    puffin: "Papagaio-do-mar",
+    "arctic-tern": "Trinta-réis-ártico",
+    "arctic-fox": "Raposa-do-ártico",
+    "harp-seal": "Foca-da-groenlândia",
+    eider: "Êider-real",
+    "snowy-owl": "Coruja-das-neves",
+    caribou: "Caribu",
+    "musk-ox": "Boi-almiscarado",
+    "arctic-wolf": "Lobo-ártico",
+    walrus: "Morsa",
+    beluga: "Beluga",
+    "polar-bear": "Urso-polar",
+    narwhal: "Narval",
+    "bowhead-whale": "Baleia-da-groenlândia",
+    "harvest-mouse": "Camundongo-das-colheitas",
+    "garden-spider": "Aranha-de-jardim",
+    toad: "Sapo",
+    "brown-bat": "Morcego-marrom",
+    crow: "Corvo",
+    "barn-owl": "Suindara",
+    "black-cat": "Gato-preto",
+    "little-ghost": "Fantasminha",
+    "cloudy-moon": "Lua nublada",
+    gourdling: "Aboborinha",
+    scarecrow: "Espantalho",
+    mummy: "Múmia",
+    vampire: "Vampiro",
+    gargoyle: "Gárgula",
+    "howling-wolf": "Lobo uivando",
+    "great-boo": "O Grande Bu",
+    "jack-o-lantern": "Jack O. Lantern",
+    // As criaturas míticas.
+    fairy: "Fada",
+    "will-o-the-wisp": "Fogo-fátuo",
+    "moon-rabbit": "Coelho da Lua",
+    duende: "Duende",
+    carbunclo: "Carbunclo",
+    alebrije: "Alebrije",
+    mermaid: "Sereia",
+    yeti: "Yeti",
+    griffin: "Grifo",
+    pegasus: "Pégaso",
+    unicorn: "Unicórnio",
+    qilin: "Qilin",
+    ogopogo: "Ogopogo",
+    kitsune: "Kitsune",
+    phoenix: "Fênix",
+    dragon: "Dragão",
+    bakunawa: "Bakunawa",
+  },
+  facts: {
+    didelphodon:
+      "Um parente dos marsupiais com a mordida mais forte, para o seu tamanho, de todos os mamíferos conhecidos.",
+    palaeosaniwa: "Um grande lagarto caçador, parente dos varanos atuais.",
+    basilemys:
+      "Um jabuti terrestre de casco baixo e largo, com textura áspera e cheia de pontinhos.",
+    avisaurus:
+      "Uma “ave oposta”, o tipo de ave mais comum na era dos dinossauros. Todas desapareceram junto com eles.",
+    pectinodon:
+      "Seu nome significa “dente de pente”, por causa das serrilhas marcantes em seus dentes — quase tudo o que foi encontrado dele.",
+    acheroraptor:
+      "Um raptor emplumado batizado em homenagem ao Aqueronte, um rio do submundo na mitologia grega.",
+    thescelosaurus:
+      "Seu nome significa “lagarto maravilhoso”. Um herbívoro robusto com bico e bochechas.",
+    struthiomimus:
+      "Seu nome significa “imitador de avestruz”: bico sem dentes, pernas longas e asas com penas.",
+    anzu: "Batizado em homenagem a um demônio emplumado da mitologia mesopotâmica. Tinha uma crista alta na cabeça, como um casuar.",
+    pachycephalosaurus:
+      "A cúpula óssea no topo da sua cabeça tinha até 25 cm de espessura.",
+    dakotaraptor:
+      "Salinências nos ossos do antebraço mostram onde se prendiam grandes penas das asas.",
+    ankylosaurus:
+      "Sua cauda terminava em uma clava de osso fundido, apoiada em uma cauda rígida para golpear.",
+    triceratops: "O dinossauro de grande porte mais comum nas rochas de Hell Creek.",
+    edmontosaurus:
+      "Sua pele mumificada mostra uma crista carnuda no dorso, espinhos na cauda e cascos nos dedos.",
+    tyrannosaurus:
+      "Uma das mordidas mais fortes entre todos os animais terrestres. Provavelmente lábios cobriam seus dentes, como nos lagartos.",
+    quetzalcoatlus:
+      "Um pterossauro com cerca de 10 m de envergadura, tão alto quanto uma girafa quando apoiado nas quatro patas.",
+    alamosaurus:
+      "Um dos últimos saurópodes e, com 26 m ou mais, um dos maiores animais de sua época.",
+    // Os animais do Ártico.
+    lemming:
+      "Não hiberna: passa todo o inverno em túneis sob a neve, onde faz menos frio.",
+    "arctic-hare":
+      "Pode correr a 60 km/h e às vezes avança aos saltos só nas patas traseiras, como um canguru.",
+    ptarmigan:
+      "As penas nos pés funcionam como raquetes de neve e, no inverno, ela fica toda branca, exceto a cauda.",
+    puffin:
+      "Seu bico só ganha essas cores no verão, e ele consegue carregar mais de dez peixinhos de uma vez.",
+    "arctic-tern":
+      "Todo ano voa do Ártico à Antártida e volta — a viagem mais longa de qualquer animal.",
+    "arctic-fox":
+      "Sua pelagem espessa a aquece a −50 °C, e ela se enrola na própria cauda fofa como se fosse um cobertor.",
+    "harp-seal":
+      "Os filhotes nascem com pelos brancos e macios, que trocam por uma pelagem cinza e manchada poucas semanas depois.",
+    eider:
+      "Os êideres forram o ninho com a penugem do próprio peito, uma das penas mais quentes que existem.",
+    "snowy-owl":
+      "Ao contrário da maioria das corujas, caça de dia: no verão ártico o sol nunca se põe.",
+    caribou:
+      "Tanto os machos quanto as fêmeas têm galhadas, e seus rebanhos percorrem por ano mais distância do que qualquer outro mamífero terrestre.",
+    "musk-ox":
+      "Diante do perigo, o rebanho forma um círculo com os chifres para fora e os filhotes protegidos no centro.",
+    "arctic-wolf":
+      "Vive tão ao norte que algumas matilhas quase nunca encontraram seres humanos.",
+    walrus: "Usa suas longas presas para sair da água e subir no gelo.",
+    beluga:
+      "É chamada de canário-do-mar por seus assobios e trinados. Diferente de quase todas as baleias, consegue virar a cabeça.",
+    "polar-bear":
+      "Sob o pelo branco espesso, sua pele é preta para absorver melhor o calor do sol.",
+    narwhal:
+      "Sua presa é um dente em espiral que atravessa o lábio superior e mede até 3 m.",
+    "bowhead-whale":
+      "Consegue quebrar o gelo com sua cabeça enorme e viver mais de 200 anos.",
+    "harvest-mouse":
+      "É um dos menores camundongos do mundo e enrola a cauda em um caule como se fosse outra mão.",
+    "garden-spider":
+      "Tece uma teia nova quase toda noite e muitas vezes come a antiga.",
+    toad: "Tocar em um sapo não dá verrugas: as saliências fazem parte natural da pele dele.",
+    "brown-bat":
+      "Localiza insetos no escuro pelo eco e pode caçar centenas em uma hora.",
+    crow: "Os corvos reconhecem rostos humanos e se lembram deles por anos.",
+    "barn-owl":
+      "Seu rosto em formato de coração capta o som como uma antena, ajudando a caçar no escuro.",
+    "black-cat":
+      "Na Escócia e no Japão, dizem que um gato-preto cruzando o seu caminho traz boa sorte.",
+    "little-ghost":
+      "Um fantasma de lençol é uma das fantasias de Halloween mais antigas que existem.",
+    "cloudy-moon":
+      "A Lua sempre mostra o mesmo lado para a Terra; ninguém viu seu lado oculto até 1959.",
+    gourdling:
+      "Abóboras são frutos, não legumes: nascem de uma flor e são cheias de sementes.",
+    scarecrow:
+      "Agricultores fazem espantalhos há milhares de anos para proteger suas plantações.",
+    mummy:
+      "Os antigos egípcios enrolavam uma múmia em centenas de metros de faixas de linho.",
+    vampire:
+      "Morcegos-vampiro de verdade vivem nas Américas Central e do Sul e dividem alimento com companheiros com fome.",
+    gargoyle:
+      "Gárgulas verdadeiras são calhas: a água da chuva sai pela boca delas, longe das paredes.",
+    "howling-wolf":
+      "Lobos uivam para reunir a matilha, e um uivo pode ser ouvido a quilômetros.",
+    "great-boo":
+      "As pessoas gritam “Bu!” para dar sustos pelo menos desde o século XVIII.",
+    "jack-o-lantern":
+      "As primeiras lanternas de Halloween eram esculpidas em nabos na Irlanda; nas Américas, foram substituídas por abóboras.",
+  },
+} satisfies Language;
+
 const languages: Record<LanguageCode, Language> = {
   en: { ...en, scenes: enScenes },
   es,
   fr,
+  pt,
 };
 const STORAGE_KEY = "class-noise-level:language";
 
